@@ -1,0 +1,27 @@
+:root {
+  --accent: #2456c7;
+  --background: #f4f5f7;
+  --border: #dcdfe4;
+  --muted: #5c6470;
+  --selected: #e3ebfb;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1d2129;
+  background: var(--background);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  padding: 8px 12px;
+  margin: 0;
+  color: #8f1d1d;
+  background: #fdecec;
+  border-radius: 8px;
+}

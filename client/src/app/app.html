@@ -1,0 +1,42 @@
+<nav aria-label="Channels">
+  <h1>Channels</h1>
+  @if (state().failed) {
+    <p class="error" role="alert">Cannot update channels. Trying again…</p>
+  }
+  @for (channel of state().data; track channel.id) {
+    <button
+      type="button"
+      [attr.aria-current]="channel.id === selectedId()"
+      (click)="selectedId.set(channel.id)"
+    >
+      <span class="name">{{ channel.name }}</span>
+      @if (channel.unreadCount > 0) {
+        <span class="unread" [attr.aria-label]="channel.unreadCount + ' unread'">{{
+          channel.unreadCount
+        }}</span>
+      }
+      <span class="preview">
+        @if (channel.latestMessage; as latest) {
+          @if (latest.expiresAt > clock.now()) {
+            {{ latest.type === 'image' ? 'Image' : latest.content }}
+          }
+        } @else {
+          No messages
+        }
+      </span>
+    </button>
+  } @empty {
+    @if (!state().failed) {
+      <p class="hint">{{ state().data ? 'No channels.' : 'Loading channels…' }}</p>
+    }
+  }
+</nav>
+
+<main>
+  @if (selectedChannel(); as channel) {
+    <h2>{{ channel.name }}</h2>
+    <app-message-list [channelId]="channel.id" />
+  } @else {
+    <p class="hint">Select a channel to see its messages.</p>
+  }
+</main>

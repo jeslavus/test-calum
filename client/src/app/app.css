@@ -1,0 +1,84 @@
+:host {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+nav {
+  padding: 16px;
+  background: white;
+  border-right: 1px solid var(--border);
+}
+
+main {
+  min-width: 0;
+  max-width: 720px;
+  padding: 16px 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--background);
+}
+
+button[aria-current='true'] {
+  background: var(--selected);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.unread {
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 22px;
+  color: white;
+  text-align: center;
+  background: var(--accent);
+  border-radius: 11px;
+}
+
+.preview {
+  grid-column: 1 / -1;
+  min-height: 20px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  :host {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  nav {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
